@@ -19,6 +19,7 @@ This directory is the maintained source for verifying the user-visible behavior 
 - Start every recipe from a fresh `launch` unless its preconditions say otherwise. Votes toggle, so a second `widget vote` on the same row removes the vote.
 - Prefer ARIA roles and accessible names over CSS. Widget strings come from `DEFAULT_LOCALE` (`packages/shared/src/types/widget.ts`). Dashboard strings are hard-coded English in `packages/dashboard/src/pages/*`. `$C snapshot --selector dialog` shows the widget panel only.
 - Every command is literal: keep quoted names and flags unchanged.
+- `--name`, `--label`, `--text`, `--placeholder`, `widget vote --title` and `inbox --expect` (unless it is a ticket id) are case-insensitive regexes, not plain strings. Escape `( ) . ? [ ] + *` when you paste a title into one: `(fake)` matches "fake", not "(fake)".
 - Use `--dry-run` first on anything that writes, when you only need to know what would happen.
 
 ## Proof and skip reporting
